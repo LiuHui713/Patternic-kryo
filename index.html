@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>放码工具 - 东华原型上衣制版</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>放码工具</h1>
+            <p class="subtitle">东华原型 · 上衣原型自动生成</p>
+        </header>
+
+        <main class="app-main">
+            <!-- 左侧：输入面板 -->
+            <section class="input-panel">
+                <h2>身材数据输入</h2>
+                <div class="preset-buttons">
+                    <span class="preset-label">标准码：</span>
+                    <button type="button" class="btn-preset" data-h="155" data-b="80">155/80</button>
+                    <button type="button" class="btn-preset" data-h="160" data-b="84">160/84</button>
+                    <button type="button" class="btn-preset" data-h="165" data-b="88">165/88</button>
+                </div>
+                <form id="measureForm">
+                    <div class="form-group">
+                        <label for="height">身高 h (cm)</label>
+                        <input type="number" id="height" value="160" min="140" max="200" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="bustGirth">净胸围 B* (cm)</label>
+                        <input type="number" id="bustGirth" value="84" min="60" max="130" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="ease">胸围松量 (cm)</label>
+                        <input type="number" id="ease" value="12" min="4" max="20" step="0.5">
+                        <span class="hint">半身余量5cm对应全身约10~12cm</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="backLength">背长 (cm)</label>
+                        <input type="number" id="backLength" value="38" min="30" max="50" step="0.5">
+                        <span class="hint">160/84A标准值38</span>
+                    </div>
+                </form>
+
+                <button type="button" id="calculateBtn" class="btn-primary">计算</button>
+
+                <div class="form-divider"></div>
+                <h3>计算结果</h3>
+                <div id="resultTable" class="result-table"></div>
+            </section>
+
+            <!-- 右侧：预览面板 -->
+            <section class="preview-panel">
+                <div class="preview-toolbar">
+                    <h2>原型效果图</h2>
+                    <div class="export-buttons">
+                        <button class="btn-export" data-format="pdf-a4">PDF (A4)</button>
+                        <button class="btn-export" data-format="pdf-a3">PDF (A3)</button>
+                        <button class="btn-export" data-format="pdf-a0">PDF (A0)</button>
+                        <button class="btn-export" data-format="plt">PLT</button>
+                        <button class="btn-export" data-format="png">PNG</button>
+                        <button class="btn-export" data-format="jpg">JPG</button>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="patternCanvas"></canvas>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoomIn">+</button>
+                    <button id="zoomReset">适应</button>
+                    <button id="zoomOut">−</button>
+                    <span id="zoomLevel">100%</span>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>基于东华原型公式 · 仅供学习参考</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/formulas.js?v=9"></script>
+    <script src="js/pattern.js?v=9"></script>
+    <script src="js/export.js?v=9"></script>
+    <script src="js/app.js?v=9"></script>
+</body>
+</html>
